@@ -9,7 +9,6 @@ public class MostruarioPerfumesApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(MostruarioPerfumesApplication.class, args);
 
-
 	}
 
 }

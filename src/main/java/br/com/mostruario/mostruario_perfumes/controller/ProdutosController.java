@@ -4,6 +4,8 @@ import br.com.mostruario.mostruario_perfumes.model.enums.Categoria;
 import br.com.mostruario.mostruario_perfumes.model.Produtos;
 import br.com.mostruario.mostruario_perfumes.repository.ProdutosRepository;
 import jakarta.validation.Valid;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,15 +24,7 @@ public class ProdutosController {
     @GetMapping
     public List<Produtos> findAll(@RequestParam(required = false) Categoria categoria,
                                   @RequestParam(required = false) String nome) {
-        if (categoria != null && nome != null) {
-            return produtosRepository.findByCategoriaAndNomeContainingIgnoreCase(categoria, nome);
-        } else if (categoria != null) {
-            return produtosRepository.findByCategoria(categoria);
-        } else if (nome != null) {
-            return produtosRepository.findByNomeContainingIgnoreCase(nome);
-        } else {
-            return produtosRepository.findAll();
-        }
+        return produtosRepository.listarProdutos(categoria, nome);
     }
 
     @PostMapping
