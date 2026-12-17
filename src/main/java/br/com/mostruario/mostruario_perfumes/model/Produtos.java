@@ -36,5 +36,6 @@ public class Produtos {
     @Enumerated(EnumType.STRING)
     @NotNull
     private Categoria categoria;
+    private String fotoUrl;
 
 }

@@ -51,6 +51,7 @@ public class ProdutosController {
                     produtos.setDescricao(p.getDescricao());
                     produtos.setDisponivel(p.isDisponivel());
                     produtos.setCategoria(p.getCategoria());
+                    produtos.setFotoUrl(p.getFotoUrl());
                     produtosRepository.save(produtos);
                     return ResponseEntity.ok().body(produtos);
                 })
