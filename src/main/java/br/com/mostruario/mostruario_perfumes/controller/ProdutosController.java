@@ -23,8 +23,10 @@ public class ProdutosController {
 
     @GetMapping
     public List<Produtos> findAll(@RequestParam(required = false) Categoria categoria,
-                                  @RequestParam(required = false) String nome) {
-        return produtosRepository.listarProdutos(categoria, nome);
+                                  @RequestParam(required = false) String nome,
+                                  @RequestParam(required = false) Boolean disponivel,
+                                  @RequestParam(required = false) String marca) {
+        return produtosRepository.listarProdutos(categoria, nome, disponivel, marca);
     }
 
     @PostMapping
