@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+
+<html>
+    <body>
+        <h1> lista de produtos </h1>
+
+        <button id="botao">buscar produtos</button>
+        <ul id="lista"></ul>
+
+    <script>
+
+        const botao = document.getElementById('botao');
+        const lista = document.getElementById('lista');
+
+        async function carregarProdutos() {
+            const resposta = await fetch('http://localhost:8081/produtos');
+            const produtos = await resposta.json();
+
+        produtos.forEach(Produto) => {
+            const item = document.creatElement('Id');
+
+            item.textContent = produto.name;
+            lista.appendChild(item);
+            });
+        }
+
+        botao.addEventListener('click', carregarProdutos);
+    </script>
+
+    </body>
+</html>
