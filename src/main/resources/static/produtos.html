@@ -1,31 +1,31 @@
 <!DOCTYPE html>
 
-<html>
-    <body>
-        <h1> lista de produtos </h1>
+<html xmlns="http://www.w3.org/1999/html">
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1> lista de produtos </h1>
 
-        <button id="botao">buscar produtos</button>
-        <ul id="lista"></ul>
+<button id="botao">buscar produtos</button>
+<div id="lista"></div>
 
-    <script>
+<script src="script.js"></script>
+<script>
 
-        const botao = document.getElementById('botao');
-        const lista = document.getElementById('lista');
+    const botao = document.getElementById('botao');
+    const lista = document.getElementById('lista');
 
-        async function carregarProdutos() {
-            const resposta = await fetch('http://localhost:8081/produtos');
-            const produtos = await resposta.json();
+    async function cardDoProduto() {
+        const resposta = await fetch('http://localhost:8081/produtos');
+        const produtos = await resposta.json();
 
-        produtos.forEach(Produto) => {
-            const item = document.creatElement('Id');
+    produtos.forEach(produto => {
+        lista.innerHTML += montarCard(produto);
+    });
+    }
+        botao.addEventListener('click', cardDoProduto);
+</script>
 
-            item.textContent = produto.name;
-            lista.appendChild(item);
-            });
-        }
-
-        botao.addEventListener('click', carregarProdutos);
-    </script>
-
-    </body>
+</body>
 </html>
