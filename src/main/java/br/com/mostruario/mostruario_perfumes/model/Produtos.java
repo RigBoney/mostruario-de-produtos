@@ -37,5 +37,6 @@ public class Produtos {
     @NotNull
     private Categoria categoria;
     private String fotoUrl;
+    private Boolean destaque;
 
 }
