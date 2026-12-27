@@ -25,8 +25,9 @@ public class ProdutosController {
     public List<Produtos> findAll(@RequestParam(required = false) Categoria categoria,
                                   @RequestParam(required = false) String nome,
                                   @RequestParam(required = false) Boolean disponivel,
-                                  @RequestParam(required = false) String marca) {
-        return produtosRepository.listarProdutos(categoria, nome, disponivel, marca);
+                                  @RequestParam(required = false) String marca,
+                                  @RequestParam(required = false) Boolean destaque){
+        return produtosRepository.listarProdutos(categoria, nome, disponivel, marca, destaque);
     }
 
     @PostMapping
@@ -52,6 +53,7 @@ public class ProdutosController {
                     produtos.setDisponivel(p.isDisponivel());
                     produtos.setCategoria(p.getCategoria());
                     produtos.setFotoUrl(p.getFotoUrl());
+                    produtos.setDestaque(p.getDestaque());
                     produtosRepository.save(produtos);
                     return ResponseEntity.ok().body(produtos);
                 })
