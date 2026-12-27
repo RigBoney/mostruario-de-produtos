@@ -5,26 +5,27 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1> lista de produtos </h1>
+<h1> Destaques </h1>
 
-<button id="botao">buscar produtos</button>
 <div id="lista"></div>
 
 <script src="script.js"></script>
 <script>
 
-    const botao = document.getElementById('botao');
+
     const lista = document.getElementById('lista');
 
     async function cardDoProduto() {
         const resposta = await fetch('http://localhost:8081/produtos');
         const produtos = await resposta.json();
+        console.log(produtos);
 
     produtos.forEach(produto => {
         lista.innerHTML += montarCard(produto);
     });
+
     }
-        botao.addEventListener('click', cardDoProduto);
+        document.addEventListener("DOMContentLoaded", cardDoProduto);
 </script>
 
 </body>
