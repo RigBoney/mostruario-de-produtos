@@ -6,26 +6,56 @@
 </head>
 <body>
 <h1> Destaques </h1>
-
+<input type="text" id="busca" placeholder="buscar produto">
+<button data-categoria="">Todos</button>
+<button data-categoria="PERFUME">Perfumes</button>
+<button data-categoria="RELOGIO">Relogios</button>
+<button data-categoria="ACESSORIO">Acessorios</button>
 <div id="lista"></div>
 
 <script src="script.js"></script>
+
 <script>
 
-
+    let nomeAtual = '';
+    let categoriaAtual = '';
     const lista = document.getElementById('lista');
+    const busca = document.getElementById('busca');
 
-    async function cardDoProduto() {
-        const resposta = await fetch('http://localhost:8081/produtos');
+    async function carregar (){
+        const params = new URLSearchParams();
+        if (nomeAtual){
+            params.set('nome', nomeAtual);
+        }
+        if (categoriaAtual){
+            params.set('categoria', categoriaAtual);
+        }
+
+
+        const resposta = await fetch('http://localhost:8081/produtos?' + params.toString());
         const produtos = await resposta.json();
-        console.log(produtos);
 
-    produtos.forEach(produto => {
-        lista.innerHTML += montarCard(produto);
+        lista.innerHTML = '';
+
+        produtos.forEach(produto => {
+            lista.innerHTML += montarCard(produto);
+        });
+    }
+
+    busca.addEventListener('input', () => {
+        nomeAtual = busca.value;
+        carregar();
     });
 
-    }
-        document.addEventListener("DOMContentLoaded", cardDoProduto);
+    document.querySelectorAll('button[data-categoria]').forEach(botao => {
+        botao.addEventListener('click', () => {
+            categoriaAtual = botao.dataset.categoria;
+            carregar();
+        });
+    });
+
+    carregar();
+
 </script>
 
 </body>
