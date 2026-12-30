@@ -3,6 +3,8 @@
 <html xmlns="http://www.w3.org/1999/html">
 <head>
     <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 <h1> Destaques </h1>
@@ -30,7 +32,6 @@
         if (categoriaAtual){
             params.set('categoria', categoriaAtual);
         }
-
 
         const resposta = await fetch('http://localhost:8081/produtos?' + params.toString());
         const produtos = await resposta.json();
