@@ -12,34 +12,39 @@
 <header>
     <h1>Mostruario Paulo Barbearia</h1>
 </header>
-    <main>
+<main>
 
-        <div id="produtos">
-            <div class="card">
-                <img src="/img/fotoproduto1.jpeg" alt="Foto do produto">
-                <h3>Royal</h3>
-                <p>Eudora</p>
-                <p>199.90</p>
-                <button>Tenho interesse (whatsapp)</button>
-            </div>
+    <h2>Destaques</h2>
+    <div class="carrossel-area">
+        <button id="anterior">&lt;</button>
+        <div id="destaques" class="carrossel"></div>
+        <button id="proximo">&gt;</button>
+    </div>
 
-            <div class="card">
-                <img src="/img/fotoproduto2.jpeg" alt="Foto do produto 2">
-                <h3>Ameerati</h3>
-                <p>Al Wataniah</p>
-                <p>190.99</p>
-                <button>Tenho interesse (whatsapp)</button>
-            </div>
-
-            <div class="card">
-                <img src="/img/fotoproduto3.jpeg" alt="Foto do produto 3">
-                <h3>Attar Al Wesal</h3>
-                <p>Al Wataniah</p>
-                <p>179.90</p>
-                <button>Tenho interesse (whatsapp)</button>
-            </div>
-        </div>
-    </main>
+</main>
 <script src="script.js"></script>
+<script>
+const destaques = document.getElementById('destaques');
+
+async function  carregarDestaques() {
+const resposta = await fetch ('/produtos?destaque=true');
+const produtos = await resposta.json();
+
+produtos.forEach(produto => {
+destaques.innerHTML += montarCard(produto);
+});
+
+}
+
+document.getElementById('anterior').addEventListener('click', () => {
+    destaques.scrollBy({ left: -176, behavior: 'smooth' })
+});
+document.getElementById('proximo').addEventListener('click', () => {
+    destaques.scrollBy({ left: 176, behavior: 'smooth' })
+});
+
+carregarDestaques();
+
+</script>
 </body>
 </html>
