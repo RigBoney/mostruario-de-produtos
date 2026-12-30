@@ -18,3 +18,20 @@
             font-weight: 700;
             color: #c0392b;
         }
+        .carrossel-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .carrossel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            flex: 1;
+            min-width: 0;
+            gap: 16px;
+        }
+        .carrossel .card {
+            flex: 0 0 160px;
+            scroll-snap-align: start;
+        }
