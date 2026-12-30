@@ -5,6 +5,6 @@ function montarCard(produto) {
             <h3>${produto.nome}</h3>
             <p>${produto.marca}</p>
             <p>${produto.preco}</p>
-            <span>Status: ${produto.disponivel ? "disponivel" : "indisponivel"}</span>
+            <span class= "esgotado">${produto.disponivel ? "" : "ESGOTADO"}</span>
             </div>`
 }
