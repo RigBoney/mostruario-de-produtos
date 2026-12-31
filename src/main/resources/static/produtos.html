@@ -33,7 +33,7 @@
             params.set('categoria', categoriaAtual);
         }
 
-        const resposta = await fetch('http://localhost:8081/produtos?' + params.toString());
+        const resposta = await fetch('/produtos?destaque=true);
         const produtos = await resposta.json();
 
         lista.innerHTML = '';
